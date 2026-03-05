@@ -1,0 +1,56 @@
+jp_stock:
+  symbols:
+    - "7203"
+    - "6758"
+    - "9984"
+  top_k: 3
+  bottom_k: 3
+  threshold_pct: 3.0
+  filters:
+    min_volume: 100000
+    min_price: 100
+
+us_stock:
+  symbols:
+    - "NVDA"
+    - "AAPL"
+    - "MSFT"
+  top_k: 3
+  bottom_k: 3
+  threshold_pct: 2.5
+  filters:
+    min_volume: 1000000
+
+crypto:
+  assets:
+    - symbol: "BTC"
+      provider_id: "bitcoin"
+    - symbol: "ETH"
+      provider_id: "ethereum"
+    - symbol: "SOL"
+      provider_id: "solana"
+  top_k: 3
+  bottom_k: 3
+  threshold_pct: 2.0
+  quote_currency: "usd"
+  periods:
+    - "1h"
+    - "24h"
+
+nostr:
+  relays:
+    - "wss://relay.damus.io"
+    - "wss://nos.lol"
+  private_key_env: "NOSTR_PRIVATE_KEY"
+
+schedule:
+  jp_post_time_jst: "15:40"
+  us_post_time_jst: "07:00"
+  crypto_every_minutes: 60
+
+storage:
+  sqlite_path: "data/movers_state.db"
+
+retry:
+  max_retries: 3
+  initial_backoff_ms: 700
